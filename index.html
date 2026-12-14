@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traffic Sign Recognition Using AlexNet</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --teal: #0f766e;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: var(--navy);
+      color: #ffffff;
+      padding: 48px 20px;
+      text-align: center;
+    }
+    header h1 { font-size: 2rem; margin-bottom: 10px; }
+    header p { color: #cbd5e1; max-width: 700px; margin: 0 auto 20px; }
+    .links a {
+      display: inline-block;
+      margin: 6px;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      background: var(--teal);
+      color: #ffffff;
+    }
+    .links a.secondary {
+      background: #ffffff;
+      color: var(--navy);
+    }
+    main {
+      max-width: 920px;
+      margin: 32px auto;
+      padding: 0 20px 60px;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      color: var(--navy);
+      margin-bottom: 12px;
+      font-size: 1.4rem;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+    }
+    h3 { color: var(--teal); margin: 16px 0 6px; font-size: 1.05rem; }
+    ul { margin-left: 20px; margin-top: 8px; }
+    li { margin-bottom: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: left;
+    }
+    th { background: #f1f5f9; color: var(--navy); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .plot-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fafafa;
+      text-align: center;
+    }
+    .plot-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .plot-box p { font-size: 0.9rem; color: var(--muted); }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Traffic Sign Recognition Using AlexNet</h1>
+    <p>Classifying 43 GTSRB traffic sign categories in PyTorch with experiment tracking in Weights &amp; Biases.</p>
+    <div class="links">
+      <a href="YOUR_COLAB_LINK_HERE" target="_blank">Google Colab Notebook</a>
+      <a href="YOUR_WANDB_LINK_HERE" target="_blank" class="secondary">Weights &amp; Biases Logs</a>
+      <a href="YOUR_SLIDES_LINK_HERE" target="_blank" class="secondary">Slide Deck</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2>1. Problem Overview</h2>
+      <p>
+        Reading road signs accurately is essential for driver safety, driver-assistance alerts, and automated
+        navigation. In real driving conditions, glare, shadows, motion blur, and camera angles make signs harder
+        to recognize, so testing how a convolutional neural network handles these variations is practical and useful.
+      </p>
+      <ul>
+        <li><strong>Dataset:</strong> German Traffic Sign Recognition Benchmark (GTSRB) with 43 classes.</li>
+        <li><strong>Data Split:</strong> 80% training / 20% validation split, evaluated on a separate test set.</li>
+        <li><strong>Goal:</strong> Train a modified AlexNet model and compare batch size, learning rate, data augmentation, and ResNet18.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>2. Data Preprocessing &amp; AlexNet Architecture</h2>
+      <p>
+        Every GTSRB image is resized to <strong>224 × 224</strong> pixels and normalized with standard RGB mean and
+        standard deviation values. When augmentation is enabled, light rotation and brightness/contrast jitter are
+        applied without horizontal flips so directional signs stay accurate.
+      </p>
+      <ul>
+        <li><strong>Input:</strong> 3 × 224 × 224 RGB traffic sign image.</li>
+        <li><strong>Convolutional &amp; Pooling Stages:</strong> Extract edges, colors, shapes, and sign symbols across spatial feature maps.</li>
+        <li><strong>Classifier &amp; Output Layer:</strong> Uses Dropout and linear layers updated to output 43 traffic sign class scores.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>3. Experiments &amp; Results</h2>
+      <p>
+        Models were trained using Cross-Entropy Loss and the Adam optimizer, with best checkpoints saved based on
+        validation performance. Update the rows below with your exact numbers from Cell 7 and Cell 8.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Experiment</th>
+            <th>Key Setting</th>
+            <th>Validation Acc</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Baseline AlexNet</td>
+            <td>Batch 32, LR 0.001, No Aug</td>
+            <td>[Paste Val Acc]</td>
+            <td>Steady baseline run</td>
+          </tr>
+          <tr>
+            <td>Batch Size Comparison</td>
+            <td>Batch 16 vs. Batch 64</td>
+            <td>[Paste Val Acc]</td>
+            <td>Tracks gradient stability &amp; speed</td>
+          </tr>
+          <tr>
+            <td>Learning Rate Comparison</td>
+            <td>LR 0.001 vs. LR 0.0001</td>
+            <td>[Paste Val Acc]</td>
+            <td>Tracks convergence speed</td>
+          </tr>
+          <tr>
+            <td>Data Augmentation</td>
+            <td>Light Rotation + Color Jitter</td>
+            <td>[Paste Val Acc]</td>
+            <td>Tests tilt &amp; lighting robustness</td>
+          </tr>
+          <tr>
+            <td>Architecture Comparison</td>
+            <td>AlexNet vs. ResNet18</td>
+            <td>[Paste Val Acc]</td>
+            <td>Compares classic vs. residual CNN</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid">
+        <div class="plot-box">
+          <img src="plots/sample_gtsrb_signs.png" alt="Sample GTSRB traffic sign images" />
+          <p>Sample GTSRB traffic sign images across classes.</p>
+        </div>
+        <div class="plot-box">
+          <img src="plots/best_confusion_matrix.png" alt="Confusion matrix for best model" />
+          <p>Confusion matrix from the best saved checkpoint.</p>
+        </div>
+        <div class="plot-box">
+          <img src="plots/sample_test_predictions.png" alt="Sample test set predictions" />
+          <p>Test set predictions showing true vs. predicted labels.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>4. Key Takeaways &amp; Limitations</h2>
+      <ul>
+        <li><strong>What Worked Best:</strong> Moderate batch sizing, a well-matched learning rate, and safe tilt/lighting augmentation helped generalization.</li>
+        <li><strong>Limitations:</strong> Short training runs and visually similar speed limit or warning signs remain challenging.</li>
+        <li><strong>Future Work:</strong> Train for more epochs, tune hyperparameters further, and test on real-world street photos.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    Built by [Your Name] • Traffic Sign Recognition Final Project
+  </footer>
+</body>
+</html>
